@@ -1,0 +1,5 @@
+# Test methodology and gaps
+
+`python -m pytest tests/test_reliability.py` tests snapshot ingestion, a synthetic abnormal memory observation, scoped baselines, reproducible forecasts, invalid data, SLO calculations and scoped change association. These are unit tests, not measured detection precision, false-positive rate, missed-risk rate, detection lead time or forecast error on production-like traffic.
+
+`tests/load/synthetic_app.py` is a loopback-only synthetic HTTP endpoint; `tests/load/synthetic.js` is a k6 traffic-stage fixture with `MODE=normal`, `slow` or `failure`. Run the app locally, then `k6 run tests/load/synthetic.js`. k6 was not available in the implementation environment and these load tests were not executed. The endpoint does not simulate CPU, memory, database, queues, deployments or dependencies, and no k6-to-snapshot adapter exists. Implement those simulations, timestamped instrumentation, baseline/ground-truth labeling and held-out evaluation before reporting the requested detection and forecast metrics. Do not extrapolate unit-test results to customer performance.

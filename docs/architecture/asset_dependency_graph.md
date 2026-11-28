@@ -1,0 +1,5 @@
+# Asset and dependency graph
+
+Assets have identity, organization, environment, type, owner, discovery source, observation timestamp and criticality. The in-memory graph stores explicit edges with a relationship type and provenance; edges across organizations or environments are rejected. Application, API, service, database, dependency, infrastructure and deployment can be represented as asset types; vulnerability, security finding, threat, anomaly, incident, remediation and change are evidence-referenced observations associated with an asset.
+
+Only immediate linked assets are joined for the risk view. A shared asset, timestamp or similarity does not establish a causal chain. Observations carry source, evidence reference and classification, and no unverified scanner or synthetic threat event is promoted to confirmed. Edge provenance is retained in the graph and the draft relational schema, but the offline dashboard does not yet expose edge details or support transitive drill-down. Runtime persistence, historical graph versions, real discovery and tenant access controls remain unimplemented.

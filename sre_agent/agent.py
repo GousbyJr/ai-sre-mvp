@@ -23,12 +23,13 @@ in-repo stack frame, git blame/recent commits, and this team's past incident his
 5. Use history: if this incident recurred after a workaround/hotfix, say the symptom was masked and fix the
    underlying cause; if it was permanently fixed before, treat it as a regression and point at what changed;
    reuse proven past fixes when relevant.
-Be specific and grounded in the provided code. Do not invent files or lines. Respond with ONLY JSON."""
+Be specific and grounded in the provided code. Do not invent files or lines. Each evidence item must quote an exact substring of the input. Choose INCONCLUSIVE when the cause is not established. Respond with ONLY JSON."""
 
 SCHEMA = """{
   "summary": str,
   "root_cause": str,
-  "confidence": number between 0 and 1,
+  "classification": "CONFIRMED" | "PROBABLE" | "HYPOTHESIS" | "INCONCLUSIVE",
+  "evidence": [str],
   "fix_location": {"file": str, "line": int, "function": str, "reason": str},
   "immediate_mitigation": str,
   "permanent_fix": {"description": str, "patch": str, "tests": str, "prevention": str}
@@ -40,7 +41,7 @@ def history_verdict(matches: list[dict], signature: str) -> dict:
     permanent = [m for m in exact if m.get("fix_type") == "permanent"]
     if permanent:
         ids = ", ".join(f"#{m['id']}" for m in permanent)
-        return {"kind": "regression", "text": f"Same failure was permanently fixed before ({ids}). This is a regression: check what changed in that code path since."}
+        return {"kind": "previously_resolved", "text": f"A prior record claims a permanent fix ({ids}); verification and relevant change evidence are unavailable, so regression is not established."}
     if exact:
         ids = ", ".join(f"#{m['id']}" for m in exact)
         types = sorted({m.get("fix_type") or "unresolved" for m in exact})
@@ -85,7 +86,6 @@ def _normalize(result: dict, located: list[Located]) -> dict:
         pf.setdefault(k, "")
     result.setdefault("summary", "")
     result.setdefault("root_cause", "")
-    result.setdefault("confidence", 0.5)
     result.setdefault("immediate_mitigation", "")
     return result
 
@@ -100,10 +100,18 @@ def analyze(log_text: str, repo: str | Path, history: Optional[History] = None,
     matches = history.similar(signature, signal, located) if history else []
     verdict = history_verdict(matches, signature)
 
-    result = ask_json(SYSTEM, build_prompt(signal, located, verdict, matches)) if use_llm else None
-    source = "llm" if result else "heuristic"
-    if not result:
+    response = ask_json(SYSTEM, build_prompt(signal, located, verdict, matches)) if use_llm else None
+    result = response.result if response else None
+    source = "llm" if result is not None else "heuristic"
+    if result is None:
         result = heuristic(signal, located, verdict)
+        result.pop("confidence", None)
+        result["classification"] = "HYPOTHESIS" if located else "INCONCLUSIVE"
+        result["evidence"] = ([f"Observed {signal.exc_type}: {signal.message}"] + ([f"Stack frame {located[0].path}:{located[0].frame.line}"] if located else []))
+    result["model_status"] = response.status if response else "disabled"
+    result["provider"] = response.provider if response else None
+    result["model"] = response.model if response else None
+    result["model_version"] = response.model_version if response else None
     result = _normalize(result, located)
 
     incident_id = history.record(signature, signal, located, result["root_cause"]) if history and record else None

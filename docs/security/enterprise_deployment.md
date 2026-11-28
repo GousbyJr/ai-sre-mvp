@@ -1,0 +1,5 @@
+# Enterprise deployment status
+
+Production deployment is blocked. The application currently uses SQLite and a localhost HTTP server, with no OIDC, PostgreSQL, migrations, connection pooling, tenant isolation, immutable audit trail, readiness endpoint, cloud secret manager, retention worker, or private-network policy. No Docker or PostgreSQL configuration is supplied because these controls are not implemented and packaging this prototype would imply a deployment readiness it does not have.
+
+An enterprise rollout requires an authenticated gateway and application authorization, PostgreSQL migrations and RLS, per-tenant credential isolation, egress controls, tamper-resistant external audit storage, monitored backups and regular restore tests. Backups must be encrypted, access-controlled, retained per policy and restored to an isolated environment; test recovery time and consistency before serving customers. Provide liveness and readiness checks only after dependency and authentication readiness can be verified. Document private ingress, TLS termination, outbound allowlists and incident-response ownership for the chosen platform.

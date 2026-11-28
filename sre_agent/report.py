@@ -55,7 +55,7 @@ class Report:
                 b = loc.blame
                 o.append(f"  last change to this line: {b.get('author')} {b.get('date')} ({b.get('commit')}) \"{b.get('summary')}\"")
         o.append(f"  why: {fl['reason']}")
-        o += ["", f"ROOT CAUSE  (confidence {r.get('confidence', 0):.0%})", f"  {r['root_cause']}",
+        o += ["", f"ROOT CAUSE  [{r.get('classification', 'INCONCLUSIVE')}]", f"  {r['root_cause']}",
               "", "IMMEDIATE MITIGATION", f"  {r['immediate_mitigation']}",
               "", "PERMANENT FIX", f"  {pf['description']}"]
         if pf.get("patch"):

@@ -30,7 +30,7 @@ def _resolve(repo: Path, file: str) -> Optional[Path]:
             return cand.resolve()
     if len(parts) == 1:  # Java frames only carry a bare file name
         for c in repo.rglob(parts[0]):
-            if ".git" not in c.parts:
+            if ".git" not in c.parts and c.is_file() and repo in c.resolve().parents:
                 return c.resolve()
     return None
 

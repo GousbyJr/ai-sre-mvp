@@ -1,0 +1,5 @@
+# Risk scoring
+
+The local deterministic prototype displays reliability and security points independently, their factors and an optional sum. Default weights: reliability observation 2, vulnerability/security finding 2, threat event 3, associated change 1, high/critical asset 2 in each applicable dimension. Weights are configurable integers. Repeated alerts of the same type do not add points. The score is a triage aid, not a calibrated probability, a causal conclusion or a customer risk assessment. Missing observations are UNKNOWN, not proof of safety. Scanner findings and threat inputs may be unverified.
+
+Evidence references, source, classification, recommendation and rule version accompany each view. The current points do not incorporate validated exposure, KEV, SLO burn rate, urgency, evidence quality or calibrated confidence. These need trusted upstream fields, explicit policy, empirical validation and separate security/reliability audit records before operational use. Business impact remains unknown unless a trustworthy impact integration is added.

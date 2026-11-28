@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from .agent import analyze
 from .history import History
+from .security import local_request_allowed, production_mode, within_repository
 
 MAX_REQUEST_BYTES = 1_048_576
 
@@ -124,6 +125,12 @@ def make_handler(default_repo: Path, db_path: str):
             self.wfile.write(body)
 
         def do_GET(self) -> None:
+            if production_mode():
+                self._send_json(503, {"error": "Enterprise authentication is not configured; production service is disabled."})
+                return
+            if not local_request_allowed(self.headers.get("Host", ""), self.headers.get("Origin")):
+                self._send_json(403, {"error": "Local request rejected."})
+                return
             if urlsplit(self.path).path != "/":
                 self.send_error(404)
                 return
@@ -140,6 +147,12 @@ def make_handler(default_repo: Path, db_path: str):
             self.wfile.write(body)
 
         def do_POST(self) -> None:
+            if production_mode():
+                self._send_json(503, {"error": "Enterprise authentication is not configured; production service is disabled."})
+                return
+            if not local_request_allowed(self.headers.get("Host", ""), self.headers.get("Origin")):
+                self._send_json(403, {"error": "Local request rejected."})
+                return
             path = urlsplit(self.path).path
             if path == "/settings/key":
                 self._set_api_key()
@@ -158,7 +171,7 @@ def make_handler(default_repo: Path, db_path: str):
                     raise ValueError("Enter an error log or stack trace.")
                 if not isinstance(repo_value, str) or not isinstance(service, (str, type(None))):
                     raise ValueError("Repository and service values must be strings.")
-                repo = Path(repo_value).expanduser().resolve()
+                repo = within_repository(default_repo, repo_value)
                 if not repo.is_dir():
                     raise ValueError(f"Repository directory does not exist: {repo}")
                 history = History(db_path)

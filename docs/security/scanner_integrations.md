@@ -1,0 +1,5 @@
+# Scanner integration boundary
+
+Use established SAST, SCA, secret, IaC, container and Kubernetes scanners in separately authorized, isolated jobs. This repository currently runs no scanner; it accepts a limited SARIF 2.1.0 JSON result subset and extracts basic CycloneDX or SPDX JSON package inventory. It does not validate the full standards, run version matching, consume CycloneDX vulnerability records, or convert SBOM inventory into vulnerability findings. See the [SARIF 2.1.0 specification](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html), [CycloneDX specification](https://cyclonedx.org/specification/overview/), and [SPDX specifications](https://spdx.dev/use/specifications/).
+
+Future replaceable adapters must authenticate repository ownership and scope, restrict execution and filesystem/network access, pin and update scanner versions, limit resources and output, securely handle secret findings, retain scan scope/tool version/status, and distinguish failed or partial scans from a successful clean scan. A clean rescan must cover the same finding and deployed version. No live customer target is scanned by the fixture tests.

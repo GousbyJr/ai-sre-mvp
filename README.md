@@ -23,6 +23,8 @@ git blame) and recommends a **permanent fix** informed by your **incident histor
 Close the loop after every incident: `sre-agent resolve <id> --type permanent --root-cause ... --fix ...`
 
 ## Run
+This is a local prototype, not an enterprise deployment. HTTP and model calls fail closed unless `SRE_MODE=local` is set explicitly; see [SECURITY.md](SECURITY.md). In PowerShell use `$env:SRE_MODE = "local"`; in a Unix shell run `export SRE_MODE=local`. The web UI accepts repository paths only within the `--repo` root.
+
 ```bash
 python demo/run_demo.py                    # crash -> diagnosis -> workaround -> recurrence escalation
 python -m sre_agent.web                    # local browser UI at http://127.0.0.1:8000

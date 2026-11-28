@@ -1,0 +1,5 @@
+# Security status
+
+This repository is a local single-user prototype, not an enterprise service. Do not connect it to customer production systems or expose its HTTP listener to an untrusted network. HTTP requests and model-provider calls are disabled by default because production authentication and tenant isolation do not exist. Set `SRE_MODE=local` explicitly for local development. All other values fail closed. This does not protect the CLI, which is an operator-local tool and must not be exposed as a service.
+
+Local safeguards include loopback binding, host/origin validation, repository-root restriction in the web UI, and best-effort outbound redaction. Local access is not authenticated and local processes and users may access the database, files, and process environment. Redaction is heuristic and cannot guarantee detection of all credentials or personal information. Do not submit sensitive production data. Report vulnerabilities privately to the repository owner; no certification or independent security review is claimed.

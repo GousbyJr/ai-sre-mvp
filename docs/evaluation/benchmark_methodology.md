@@ -1,0 +1,9 @@
+# Benchmark methodology
+
+Baseline: `GousbyJr/ai-sre-mvp` main commit `7058c77`. Run `python -m evaluation.benchmark` from the repository root. The runner evaluates the actual `analyze` pipeline with model calls disabled and git context absent. It writes `evaluation_results.json`; no external services or customer data are used.
+
+The deterministic generator `evaluation/benchmark.py` defines 100 synthetic cases: ten variants for each of Python, Java, GraphQL, Node, timeout, database, dependency, memory, configuration, and deployment failures. Each includes an input log, in-memory repository fixture, labeled cause and location, proposed remediation, and expected regression test. Variants 0–5 form development; 6–9 are held out. The splits share templates and causal mechanisms, so the held-out result is a narrow interpolation test, not an independent generalization estimate. Variants do not represent 100 independent production incidents.
+
+The report contains individual case outcomes and numerators/denominators. File, function, and line are exact matches; root cause and remediation are conservative literal-label matches, not semantic or human judgments. Evidence completeness means a nonempty reference list, not evidence correctness. Regression is scored against the synthetic label without history/deployment events, intentionally exposing that limitation. False negatives count abstentions on positive cases; false positives are undefined because there are no negative controls. Inconclusive counts parse failures as well as explicit abstentions. These proxies should not be interpreted as human acceptance or deployed-model performance.
+
+No performance target is asserted. CI reruns the benchmark and compares its result with the checked-in output. The fixtures and labels must be reviewed and extended with independent, adversarial, causally established examples before using results for release decisions.

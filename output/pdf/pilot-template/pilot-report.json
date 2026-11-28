@@ -1,0 +1,109 @@
+{
+  "limitations": [
+    "No risk alert is an incident prevented.",
+    "A security event is not proof of an attack prevented.",
+    "Outage savings are excluded without customer evidence.",
+    "Organization labels do not provide authorization or tenant isolation."
+  ],
+  "measurements": {
+    "baseline": {},
+    "pilot": {}
+  },
+  "missing_metrics": {
+    "baseline": [
+      "ai_inference_cost",
+      "capacity_incidents",
+      "confirmed_security_incidents",
+      "critical_high_findings",
+      "detection_lead_minutes",
+      "evidence_coverage",
+      "exposed_assets",
+      "false_positive_rate",
+      "incident_volume",
+      "investigation_hours",
+      "investigation_minutes",
+      "known_exploited",
+      "median_root_cause_minutes",
+      "mttr_minutes",
+      "post_remediation_recurrence",
+      "recommendation_acceptance",
+      "recurring_incidents",
+      "remediation_completion",
+      "root_cause_accuracy",
+      "security_detection_latency_minutes",
+      "slo_performance",
+      "slo_violations",
+      "suspicious_events",
+      "validated_root_cause_minutes",
+      "verified_fixes",
+      "vulnerability_remediation_minutes",
+      "vulnerability_volume"
+    ],
+    "pilot": [
+      "ai_inference_cost",
+      "capacity_incidents",
+      "confirmed_security_incidents",
+      "critical_high_findings",
+      "detection_lead_minutes",
+      "evidence_coverage",
+      "exposed_assets",
+      "false_positive_rate",
+      "incident_volume",
+      "investigation_hours",
+      "investigation_minutes",
+      "known_exploited",
+      "median_root_cause_minutes",
+      "mttr_minutes",
+      "post_remediation_recurrence",
+      "recommendation_acceptance",
+      "recurring_incidents",
+      "remediation_completion",
+      "root_cause_accuracy",
+      "security_detection_latency_minutes",
+      "slo_performance",
+      "slo_violations",
+      "suspicious_events",
+      "validated_root_cause_minutes",
+      "verified_fixes",
+      "vulnerability_remediation_minutes",
+      "vulnerability_volume"
+    ]
+  },
+  "pilot": {
+    "baseline_end": "2026-01-31",
+    "baseline_start": "2026-01-01",
+    "end": "2026-03-14",
+    "environments": [],
+    "id": "synthetic-template",
+    "integration_status": "NOT_STARTED",
+    "milestones": [],
+    "organization": "Synthetic template - no customer",
+    "security_review_status": "NOT_STARTED",
+    "services": [],
+    "start": "2026-02-01",
+    "success_criteria": [],
+    "teams": []
+  },
+  "prevention": {
+    "actions_approved": null,
+    "actions_completed": null,
+    "actions_independently_verified": null,
+    "actual_customer_impact": null,
+    "potential_impact_modelled": null,
+    "risks_identified": null,
+    "risks_investigated": null
+  },
+  "report_status": "LOCAL_DRAFT_UNVERIFIED",
+  "roi": {
+    "missing": [
+      "net_hours_saved",
+      "hourly_labor_cost",
+      "inference_cost",
+      "integration_cost",
+      "deployment_cost",
+      "currency"
+    ],
+    "status": "NOT_AVAILABLE"
+  },
+  "unified_risk": []
+}

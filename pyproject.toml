@@ -8,6 +8,7 @@ dependencies = []
 [project.optional-dependencies]
 llm = ["anthropic>=0.40"]
 dev = ["pytest"]
+reports = ["reportlab>=4.0,<5"]
 
 [project.scripts]
 sre-agent = "sre_agent.cli:main"

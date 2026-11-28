@@ -1,0 +1,5 @@
+# Remediation workflow
+
+Local states are DISCOVERED, VALIDATING, CONFIRMED, PRIORITIZED, REMEDIATION_PROPOSED, AWAITING_APPROVAL, REMEDIATED, VALIDATED, CLOSED and REOPENED. A scanner result starts UNVERIFIED. Confirmation requires a review reference. Moving to REMEDIATED requires recorded approval, tests, merge and deployment references; VALIDATED additionally requires a clean rescan, scope and validation reference. False-positive review and time-limited risk acceptance are separate from remediation and do not close the record.
+
+These references are untrusted caller assertions. This repository lacks authenticated identities, an evidence authority and the requested Verified Remediation Engine. Consequently CLOSED is deliberately unavailable even if strings are supplied; REOPENED is a reserved state for a future durable implementation. No patch suggestion implies remediation. Before enabling closure, independently verify approval, relevant successful tests, merge and deployed artifact identity, coverage and success of a clean post-deployment rescan, and recurrence monitoring; then persist a tamper-resistant audit trail. No production action is performed here.

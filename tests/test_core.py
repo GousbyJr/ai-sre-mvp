@@ -110,4 +110,4 @@ def test_regression_after_permanent_fix(tmp_path):
     h = History(str(tmp_path / "h.db"))
     r1 = analyze(PY, repo, h, use_llm=False)
     h.resolve(r1.incident_id, "no schema", "added pydantic model", "permanent")
-    assert analyze(PY, repo, h, use_llm=False).verdict["kind"] == "regression"
+    assert analyze(PY, repo, h, use_llm=False).verdict["kind"] == "previously_resolved"

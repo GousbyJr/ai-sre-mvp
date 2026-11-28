@@ -1,0 +1,1 @@
+{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"synthetic-fixture"}},"results":[{"ruleId":"synthetic-injection","message":{"text":"synthetic scanner finding"},"locations":[{"physicalLocation":{"artifactLocation":{"uri":"src/example.py"}}}]}]}]}

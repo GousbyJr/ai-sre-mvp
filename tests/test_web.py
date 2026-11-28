@@ -6,8 +6,13 @@ from http.server import HTTPServer
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+import pytest
 
 from sre_agent.web import make_handler
+
+@pytest.fixture(autouse=True)
+def local_mode(monkeypatch):
+    monkeypatch.setenv("SRE_MODE", "local")
 
 
 def test_web_ui_serves_and_analyzes_traceback(tmp_path: Path):
@@ -99,6 +104,25 @@ def test_web_ui_sets_api_key_only_for_server_process(tmp_path: Path, monkeypatch
         assert "key" not in result
         assert test_key not in json.dumps(result)
         assert os.environ["ANTHROPIC_API_KEY"] == test_key
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def test_production_http_fails_closed(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("SRE_MODE", "production")
+    server = HTTPServer(("127.0.0.1", 0), partial(make_handler(tmp_path, str(tmp_path / "history.db"))))
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        for method, path in (("GET", "/"), ("POST", "/analyze"), ("POST", "/settings/key")):
+            request = Request(f"http://127.0.0.1:{server.server_port}{path}", method=method)
+            try:
+                urlopen(request)
+                raise AssertionError("Production request was not rejected")
+            except HTTPError as error:
+                assert error.code == 503
     finally:
         server.shutdown()
         server.server_close()

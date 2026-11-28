@@ -1,0 +1,15 @@
+{
+  "samples": [
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":0,"value":0.30},
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":60,"value":0.32},
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":120,"value":0.34},
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":180,"value":0.36},
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":240,"value":0.38},
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":300,"value":0.40},
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":360,"value":0.42},
+    {"organization":"demo","service":"checkout","environment":"synthetic","metric":"memory_utilization","timestamp":420,"value":0.44}
+  ],
+  "thresholds": {"memory_utilization": 0.9},
+  "changes": [],
+  "slos": [{"organization":"demo","service":"checkout","environment":"synthetic","indicator":"availability","objective":0.99,"windows":{"short":{"good":99,"total":100},"long":{"good":995,"total":1000}}}]
+}

@@ -1,0 +1,44 @@
+{
+  "audit_date": "2026-11-28",
+  "repository": "GousbyJr/ai-sre-mvp",
+  "baseline_commit": "af234ae4e1c7b3042f11e12819d78bf3249ded5a",
+  "environment": "Windows; Python 3.14.7; local checkout; no production services",
+  "results": [
+    {
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "output": "57 passed, 1 skipped in 6.95s",
+      "execution": "Ran outside sandbox with approval for localhost web tests",
+      "limitations": "Existing unit/local HTTP tests; not proof of production security, cross-tenant isolation or live connector behavior. The Windows symlink test was skipped."
+    },
+    {
+      "command": "python -c \"import json; from evaluation.benchmark import scenarios,evaluate; print(json.dumps(evaluate([c for c in scenarios() if c['split']=='held_out'])['metrics'],sort_keys=True))\"",
+      "exit_code": 0,
+      "stdout_exact": "{\"evidence\": {\"denominator\": 40, \"numerator\": 40}, \"false_negative_rate\": {\"definition\": \"abstentions on positive scenarios\", \"denominator\": 40, \"numerator\": 0}, \"false_positive_rate\": {\"denominator\": 0, \"numerator\": null, \"reason\": \"No negative controls\"}, \"file\": {\"denominator\": 40, \"numerator\": 40}, \"function\": {\"denominator\": 40, \"numerator\": 40}, \"inconclusive\": {\"denominator\": 40, \"numerator\": 0}, \"line\": {\"denominator\": 40, \"numerator\": 40}, \"regression\": {\"denominator\": 40, \"numerator\": 36}, \"remediation\": {\"denominator\": 40, \"numerator\": 0}, \"root_cause\": {\"denominator\": 40, \"numerator\": 0}}",
+      "output": {
+        "held_out_count": 40,
+        "file_match": "40/40",
+        "function_match": "40/40",
+        "line_match": "40/40",
+        "literal_root_cause_match": "0/40",
+        "literal_remediation_match": "0/40",
+        "evidence_present": "40/40",
+        "inconclusive": "0/40",
+        "regression_classification": "36/40",
+        "false_positive_rate": "undefined: no negative controls",
+        "false_negative_proxy": "0/40 abstentions on positive scenarios"
+      },
+      "limitations": "Template-sharing synthetic cases; stack location is embedded in logs; literal matching is not semantic accuracy and evidence presence is not evidence relevance. No customer or model performance is established."
+    }
+  ],
+  "not_run": [
+    "OIDC and session acceptance with a real test identity provider",
+    "PostgreSQL migrations, RLS and cross-tenant integration",
+    "Prometheus, Alertmanager, OpenTelemetry and GitHub App functional connectors",
+    "Authenticated remediation evidence and recurrence monitoring end-to-end",
+    "Trivy, Semgrep and Gitleaks actual scanner executions and rescan",
+    "Runtime threat detector event replay",
+    "Container deployment, restore drill, production security scanning and full end-to-end acceptance"
+  ],
+  "result": "BASELINE ONLY - no sprint marked complete and production not ready"
+}
